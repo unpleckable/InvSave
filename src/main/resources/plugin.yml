@@ -1,0 +1,46 @@
+name: InventorySaver
+version: 1.0.0
+main: com.inventorysaver.InventorySaverPlugin
+api-version: 1.20
+author: YourName
+description: Save and load player inventories
+
+commands:
+  invsave:
+    description: Save your current inventory
+    usage: /invsave <name>
+    permission: inventorysaver.save
+  invload:
+    description: Load a saved inventory
+    usage: /invload <name>
+    permission: inventorysaver.load
+  invlist:
+    description: List all your saved inventories
+    usage: /invlist
+    permission: inventorysaver.list
+  invdelete:
+    description: Delete a saved inventory
+    usage: /invdelete <name>
+    permission: inventorysaver.delete
+
+permissions:
+  inventorysaver.save:
+    description: Allows saving inventories
+    default: true
+  inventorysaver.load:
+    description: Allows loading inventories
+    default: true
+  inventorysaver.list:
+    description: Allows listing saved inventories
+    default: true
+  inventorysaver.delete:
+    description: Allows deleting saved inventories
+    default: true
+  inventorysaver.*:
+    description: Gives access to all InventorySaver commands
+    default: op
+    children:
+      inventorysaver.save: true
+      inventorysaver.load: true
+      inventorysaver.list: true
+      inventorysaver.delete: true
